@@ -95,3 +95,11 @@ The dashboard also supports fallback providers through `BYLAW_RAG_PROVIDER =
 Secrets must stay in Streamlit Cloud settings; do not commit them.
 
 <!-- deploy: M7 @ 2026-06-17T06:57Z (commit triggers Streamlit Cloud rebuild from main) -->
+
+## Keeping the cloud app awake
+
+Streamlit Community Cloud puts an app to sleep after a stretch with no visitors. The
+`keep-awake` workflow (`.github/workflows/keep-awake.yml`) opens the app in a headless
+browser twice a day and presses the wake button if the app is asleep, so the link above
+shows the dashboard rather than a "gone to sleep" page. Run it by hand from the Actions tab
+with **Run workflow**.
