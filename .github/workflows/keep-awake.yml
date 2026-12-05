@@ -1,0 +1,28 @@
+name: keep-awake
+
+# Streamlit Community Cloud sleeps an app after a stretch with no visitors. A browser visit
+# twice a day keeps the hosted dashboard ready for anyone who clicks the link.
+on:
+  schedule:
+    - cron: "17 3,15 * * *"
+  workflow_dispatch:
+  # Runs on a PR that changes the keep-awake files, so the PR itself shows it works.
+  pull_request:
+    paths:
+      - scripts/keep_awake.py
+      - .github/workflows/keep-awake.yml
+
+permissions:
+  contents: read
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.49.1 && python -m playwright install --with-deps chromium
+      - run: python scripts/keep_awake.py
