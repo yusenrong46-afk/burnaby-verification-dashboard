@@ -1,5 +1,19 @@
 # BC Zoning Verification Dashboard
 
+**A dashboard for planners and project partners that shows which zoning rules, extracted
+by an LLM from the Burnaby, Calgary and Vancouver bylaws, passed a deterministic check
+against the bylaw text, and which still need a person to review them.**
+
+**Result (M7 benchmark, committed outputs):** 126 of 350 candidate rules were
+auto-verified at precision 1.00 with zero false verifications, and 130 went to the human
+review queue. This scoped result does not establish full-bylaw accuracy or completeness.
+
+**See it:** [live dashboard](https://yusenrong46-afk-burnaby-verificat-dashboardstreamlit-app-rcvryj.streamlit.app/)
+(Streamlit Community Cloud; if it was idle it can take about a minute to wake), or run it
+locally with the two commands under [Run Locally](#run-locally).
+
+A UBC Master of Data Science capstone with Green Metrics Technology.
+
 Streamlit deployment package for the **M7** multi-city verification dashboard. The app
 is a read-only communication layer for reviewers and project partners: it
 explains committed extraction, verification, review, GIS, and RAG artifacts from
